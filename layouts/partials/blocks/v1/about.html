@@ -90,10 +90,6 @@
     {{/* Only display widget title in explicit instances of about widget, not in author pages. */}}
     {{ if and $block.Params.widget $block.Title }}<h1>{{ $block.Title | markdownify | emojify }}</h1>{{ end }}
 
-    <div class="article-style">
-      {{ $person_page.Content }}
-    </div>
-
     <div class="row">
 
       {{ with $person.interests }}
@@ -125,5 +121,35 @@
       {{ end }}
 
     </div>
+
+    <div class="row">
+      
+      {{ with $page.Site.GetPage "/project" }}
+      <div class="col-md">
+        <div class="section-subheading">{{ i18n "user_project" | default "Project" }}</div>
+        <ul class="ul-interests mb-0">
+          {{ range .Pages }}
+          <li>
+            <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+          </li>
+          {{ end }}
+        </ul>
+      </div>
+      {{ end }}
+
+    </div>
+
+    <div class="row">
+
+      <div class="col-sm-12">
+        <div class="section-subheading">{{ i18n "biography" | default "Biography" }}</div>
+        <div class="article-style">
+          {{ $person_page.Content }}
+        </div>
+        </ul>
+      </div>
+  
+    </div>
+
   </div>
 </div>
